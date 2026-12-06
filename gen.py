@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont
 import textwrap, math, random
 W=H=1024
-img=Image.new('RGB',(W,H),(244,236,216)); d=ImageDraw.Draw(img)
+img=Image.new('RGB',(W,H),(18,24,34)); d=ImageDraw.Draw(img)
 FD='/usr/share/fonts/truetype/dejavu/'
 def F(n,s): return ImageFont.truetype(FD+n,s)
 serB=lambda s:F('DejaVuSerif-Bold.ttf',s); sansB=lambda s:F('DejaVuSans-Bold.ttf',s); sans=lambda s:F('DejaVuSans.ttf',s)
@@ -24,18 +24,18 @@ def pill(x,y,s,c):
 def num(x,y,n,c=RED):
     d.ellipse([x,y,x+30,y+30],fill=c); txt(x+15,y+15,str(n),sansB(15),(255,255,255),'mm')
 # masthead: deep teal, date right
-rect(0,0,W,96,TEAL); rect(0,96,W,6,GOLD)
-txt(22,14,'THE WORLD, TODAY',serB(38),(250,246,232))
-txt(24,60,'One day  •  every lead numbered  •  sources on the page',sans(14),(190,215,210))
-txt(1002,16,'Saturday',serB(30),GOLD,'ra'); txt(1002,50,'5 December 2026',serB(26),(255,255,255),'ra')
+rect(0,0,W,96,(250,246,232)); rect(0,96,W,6,RED)
+txt(22,14,'THE WORLD, TODAY',serB(38),INK)
+txt(24,60,'One day  •  every lead numbered  •  sources on the page',sans(14),(90,95,100))
+txt(1002,16,'Saturday',serB(30),RED,'ra'); txt(1002,50,'5 December 2026',serB(26),TEAL,'ra')
 # ticker
-rect(0,102,W,28,RED); txt(512,116,'KYIV BARRAGE  •  GAMBIA VOTES  •  FORT HOOD 1PM CST  •  HORMUZ CLAIMS DISPUTED  •  BITCOIN BELOW $50K',sansB(14),(255,255,255),'mm')
+rect(0,102,W,28,GOLD); txt(512,116,'KYIV BARRAGE  •  GAMBIA VOTES  •  FORT HOOD 1PM CST  •  HORMUZ CLAIMS DISPUTED  •  BITCOIN BELOW $50K',sansB(14),INK,'mm')
 # KPI strip shuffled order
 kpis=[('123','drones over\nKyiv/Kaniv'),('1.15M','Gambia\nvoters'),('1961','last US military\nexecution'),('26','dead, Fujian\ntunnel fire'),('3rd','night over\nRiyadh'),('5 + ~30','Reko Diq dead\n+ hostages'),('4','killed Kyiv/\nKaniv')]
-rect(0,130,W,58,(232,218,182))
+rect(0,912,W,52,(250,246,232))
 for i,(v,l) in enumerate(kpis):
-    x=14+i*146; txt(x,136,v,serB(20),RED if i%2 else TEAL); wrap(x+d.textlength(v,font=serB(20))+6,136,l,sansB(9),70,INK,11,2)
-    if i: d.line([x-8,138,x-8,180],fill=(180,160,115),width=2)
+    x=14+i*146; txt(x,922,v,serB(20),RED if i%2 else TEAL); wrap(x+d.textlength(v,font=serB(20))+6,922,l,sansB(9),70,INK,11,2)
+    if i: d.line([x-8,920,x-8,956],fill=(90,100,110),width=2)
 # scenes
 def scene(x,y,w,h,kind,seed):
     random.seed(seed)
@@ -85,7 +85,7 @@ heroes=[
  (3,'AMERICAS · JUSTICE','Fort Hood: firing squad\nset for 1pm CST','Hasan execution scheduled; first US military execution since 1961. 2009 attack killed 13.','SCHEDULED',BLUE,'gavel',3),
 ]
 for i,(n,kick,head,body,status,col,kind,seed) in enumerate(heroes):
-    x=14+i*336; y=196; w=324; h=238
+    x=14+i*336; y=138; w=324; h=238
     rect(x,y,w,h,PAPER,(190,175,145),2); scene(x+8,y+8,w-16,104,kind,seed)
     num(x+12,y+118,n,col); txt(x+50,y+122,kick,sansB(11),col); pill(x+w-108,y+118,status,col)
     wrap(x+12,y+152,head,serB(21),w-24,INK,24,2)
@@ -103,22 +103,22 @@ cards=[
  (14,'AMERICAS · WHITE HOUSE','Waltz named press secretary','White House role reported Saturday.','REPORTED','city'),
 ]
 for i,(n,kick,head,body,status,kind) in enumerate(cards):
-    x=14+(i%5)*202; y=442+(i//5)*158; w=194; h=150
+    x=14+(i%5)*202; y=384+(i//5)*158; w=194; h=150
     rect(x,y,w,h,PAPER,(190,175,145),2); scene(x+6,y+6,w-12,58,kind,n*3+2)
     d.ellipse([x+8,y+68,x+32,y+92],fill=RED if i%3==0 else TEAL); txt(x+20,y+80,str(n),sansB(12),(255,255,255),'mm')
     txt(x+36,y+70,kick,sansB(8.5) if False else sansB(9),TEAL)
     wrap(x+8,y+93,head,sansB(13),w-16,INK,15,2)
     wrap(x+8,y+124,body,sans(10),w-16,(60,62,68),11,2)
 # bottom: map left, ALSO centre+right (dark)
-rect(14,766,318,196,(214,228,222),(150,170,160),2)
-txt(26,774,'WHERE IT HAPPENED',sansB(13),TEAL)
+rect(692,710,318,196,(214,228,222),(150,170,160),2)
+txt(704,718,'WHERE IT HAPPENED',sansB(13),TEAL)
 # stylised continents
-cont=[[(30,830),(95,812),(130,838),(105,880),(70,918),(48,878)],[(118,884),(150,884),(142,940),(122,928)],[(168,820),(215,812),(228,852),(205,905),(178,880)],[(220,812),(305,806),(318,842),(268,862),(232,845)],[(272,884),(312,878),(318,908),(284,916)]]
+cont=[[(708,774),(773,756),(808,782),(783,824),(748,862),(726,822)],[(796,828),(828,828),(820,884),(800,872)],[(846,764),(893,756),(906,796),(883,849),(856,824)],[(898,756),(983,750),(996,786),(946,806),(910,789)],[(950,828),(990,822),(996,852),(962,860)]]
 for poly in cont: d.polygon(poly,fill=(150,180,150),outline=(90,125,100))
-pins=[(178,862,'1'),(228,850,'2'),(70,838,'3'),(242,856,'4'),(205,826,'5'),(300,850,'6'),(264,856,'7'),(248,864,'11')]
+pins=[(856,806,'1'),(906,794,'2'),(748,782,'3'),(920,800,'4'),(883,770,'5'),(978,794,'6'),(942,800,'7'),(926,808,'11')]
 for px,py,s in pins:
     d.ellipse([px-10,py-10,px+10,py+10],fill=RED,outline=(255,255,255),width=2); txt(px,py,s,sansB(9),(255,255,255),'mm')
-txt(26,944,'Pins match story numbers above.',sans(10),(70,80,75))
+txt(704,888,'Pins match story numbers above.',sans(10),(70,80,75))
 also=[
  (15,'Kaniv dam hit, traffic closed','CLAIM'),(16,'Gambia: marbles as ballots','CONFIRMED'),
  (17,'Gambia: 7 candidates on ballot','CONFIRMED'),(18,'Reko Diq: 950+ secured','REPORTED'),
@@ -130,15 +130,15 @@ also=[
  (29,'2009 Fort Hood attack killed 13','CONFIRMED'),(30,'Tankers near Hormuz on fire','REPORTED'),
  (31,'Ukraine grid strikes widen cuts','CONFIRMED'),
 ]
-rect(340,766,392,196,(28,32,42))
-txt(354,774,'ALSO TODAY — numbered, sourced',sansB(13),GOLD)
+rect(14,710,392,196,(232,218,182),(190,175,145),2)
+txt(28,718,'ALSO TODAY — numbered, sourced',sansB(13),RED)
 for i,(n,s,st) in enumerate(also[:9]):
-    y=798+i*18; txt(354,y,f'{n}.',sansB(11),GOLD); txt(382,y,s,sans(11),(240,238,228)); txt(720,y,st,sansB(8),(170,200,195),'ra')
-rect(740,766,270,196,(250,246,232),(190,175,145),2)
-txt(752,774,'ALSO + DATE CHECK',sansB(13),RED)
+    y=742+i*18; txt(28,y,f'{n}.',sansB(11),RED); txt(56,y,s,sans(11),INK); txt(394,y,st,sansB(8),TEAL,'ra')
+rect(414,710,270,196,(28,32,42))
+txt(426,718,'ALSO + DATE CHECK',sansB(13),GOLD)
 for i,(n,s,st) in enumerate(also[9:]):
-    y=798+i*16; txt(752,y,f'{n}. {s}',sans(10),INK)
-wrap(752,930,'DATE CHECK: 13. Bolton 6 months; US jobs −6,000; Tunisia 23 dead = 4 Dec finals, left out of leads. Hormuz + Kaniv = CLAIM.',sansB(10),246,RED,12,3)
+    y=742+i*16; txt(426,y,f'{n}. {s}',sans(10),(240,238,228))
+wrap(426,874,'DATE CHECK: 13. Bolton 6 months; US jobs −6,000; Tunisia 23 dead = 4 Dec finals, left out of leads. Hormuz + Kaniv = CLAIM.',sansB(10),246,GOLD,12,3)
 rect(0,970,W,54,TEAL)
 txt(22,982,'Sources: wire + aggregator consensus, cross-checked. Labels: CONFIRMED / REPORTED / CLAIM / SCHEDULED.',sansB(12),(240,238,228))
 txt(22,1002,'31 stories · 13 pictured · Saturday 5 December 2026 · Numbers match map pins and cards.',sans(11),(190,215,210))
